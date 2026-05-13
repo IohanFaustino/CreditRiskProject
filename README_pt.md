@@ -243,11 +243,3 @@ bloqueios precisam ser resolvidos antes da implantação:
 ## 📄 Licença
 
 [Licença MIT](LICENSE) — veja o arquivo para o texto completo.
-
-## 🙏 Agradecimentos
-
-- Notebook original + script linear (`Iohan/data_prep.py`) preservados como referência
-  histórica, depois refatorados no pacote `src/` com os quatro bugs conhecidos corrigidos
-  (veja `Bugs fixed during refactor` em `CLAUDE.md`).
-- O MLflow substitui a integração com Neptune do notebook de referência.
-- Hardware: NVIDIA RTX 3060 12 GB · driver 595.58.03 · CUDA 13.2 runtime · Debian 13.

@@ -240,11 +240,3 @@ must close before deployment:
 ## 📄 License
 
 [MIT License](LICENSE) — see file for full text.
-
-## 🙏 Acknowledgements
-
-- Original notebook + linear script (`Iohan/data_prep.py`) preserved as historical reference,
-  then refactored into the `src/` package with the four known bugs fixed (see the
-  `Bugs fixed during refactor` note in `CLAUDE.md`).
-- MLflow replaces the Neptune integration from the reference notebook.
-- Hardware: NVIDIA RTX 3060 12 GB · driver 595.58.03 · CUDA 13.2 runtime · Debian 13.
