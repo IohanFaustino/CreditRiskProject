@@ -7,6 +7,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Notebooks: EN + pt-BR](https://img.shields.io/badge/notebooks-EN%20%2B%20pt--BR-brightgreen.svg)](notebooks/version/)
 
+> [🇧🇷 Versão em português](README_pt.md)
+
 > End-to-end pipeline that decides, for each of 143,727 loan applicants, whether the loan is
 > likely to default — under a 9.7 : 1 class imbalance and an asymmetric cost regime where a
 > missed defaulter costs many multiples of a wrongly rejected creditworthy applicant. Trains
