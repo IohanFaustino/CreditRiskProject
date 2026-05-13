@@ -1,0 +1,99 @@
+services:
+
+  mlflow:
+    build:
+      context: ./mlflow
+    container_name: risk-mlflow
+    ports:
+      - "5001:5000"
+    volumes:
+      # ./mlruns is shared with trainer at the identical container path /mlruns.
+      # MLflow server's --default-artifact-root is /mlruns, so artifact URIs
+      # (e.g. mlflow-artifacts:/0/<run_id>/artifacts) resolve to the same
+      # physical host directory that the trainer writes to directly via the
+      # tracking API. No proxy artifact server needed on a single machine.
+      - ./mlruns:/mlruns
+      - mlflow_db:/mlflow   # named volume: sqlite db survives `down`, lost only on `down -v`
+    restart: "no"   # only start when user runs `docker compose up` — no auto-start on boot
+    # Healthcheck inherited from Dockerfile; not redeclared here.
+
+  trainer:
+    profiles: ["batch"]   # excluded from default `docker compose up`; run on demand via `docker compose run --rm trainer`
+    build:
+      context: .
+      dockerfile: trainer/Dockerfile
+    image: risk-trainer
+    container_name: risk-trainer
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    env_file:
+      - .env   # copy from .env.example before first run
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      DATA_PATH: /app/notebooks/input/Credit_Risk_Dataset.xlsx
+      OUTPUT_DIR: /app/output
+    volumes:
+      - ./notebooks/input:/app/notebooks/input
+      - ./output:/app/output
+      - ./mlruns:/mlruns   # same host path as mlflow service; see note above
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: "no"   # batch job — run once and exit
+
+  jupyter:
+    image: risk-trainer
+    container_name: risk-jupyter
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      DATA_PATH: /app/notebooks/input/Credit_Risk_Dataset.xlsx
+      OUTPUT_DIR: /app/output
+      JUPYTER_TOKEN: risk
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./output:/app/output
+      - ./mlruns:/mlruns
+      - ./notebooks:/app/notebooks
+      - ./src:/app/src
+      - ./src:/app/notebooks/src
+      - ./output:/app/notebooks/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    entrypoint: []   # bypass trainer entrypoint
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --ServerApp.token=
+      - --ServerApp.password=
+      - --ServerApp.disable_check_xsrf=True
+      - --IdentityProvider.token=
+      - --ServerApp.root_dir=/app/notebooks
+      - --ServerApp.preferred_dir=/app/notebooks
+      - --allow-root
+    restart: "no"   # only start when user runs `docker compose up` — no auto-start on boot
+
+volumes:
+  mlflow_db: {}
+
+networks:
+  default:
+    name: risk_default

@@ -1,0 +1,60 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+.env
+*.env.local
+*.pem
+*.key
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.Python
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ── Notebook scratch ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+.Trash-*/
+
+# ── Pipeline artifacts (regenerable; some exceed GitHub's 100 MB limit) ─────
+mlruns/
+mlflow.db
+output/
+notebooks/input/credit_risk_features.pkl
+notebooks/input/credit_risk_merged.pkl
+notebooks/input/credit_risk_splits.pkl
+notebooks/output/
+
+# ── Out of scope (kept local only) ──────────────────────────────────────────
+Iohan/
+meta_author/
+extra_ref/
+references/
+EXECUTION_PLAN.md
+JUPYTER_TUTORIAL.md
+tasks.md
+presentation/
+
+# ── Claude / IDE / OS ───────────────────────────────────────────────────────
+.claude/
+CLAUDE.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ── Docker / build ──────────────────────────────────────────────────────────
+*.log
+
+# ── Pages build output ──────────────────────────────────────────────────────
+_site/
+site/
+docs/_build/

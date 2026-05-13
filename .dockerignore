@@ -1,0 +1,13 @@
+Iohan/
+mlruns/
+output/
+input/
+*.ipynb
+*.pkl
+__pycache__/
+*.pyc
+.git/
+.venv/
+.env
+EXECUTION_PLAN.md
+README.md
